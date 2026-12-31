@@ -1,0 +1,12 @@
+menu "MSM_CAN"
+    depends on SOC_TWAI_SUPPORTED
+
+    config MSM_CAN0_RX_GPIO
+        int "CAN0 RX GPIO (-1 to disable)"
+        default -1
+
+    config MSM_CAN0_TX_GPIO
+        int "CAN0 TX GPIO (-1 to disable)"
+        default -1
+
+endmenu

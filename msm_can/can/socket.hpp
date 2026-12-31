@@ -35,15 +35,15 @@ namespace msm_can {
         //open() should do the following:
                 // Apply or verify the bus settings before starting the interface. e.g if its a classic CAN controller dont accept CAN FD. Return false if failure
                 // just be sensible and dont allow bs like a bitrate of 0 or things that will break stuff.
-        // Return false if the socket is already open or the interface is in use.
-        // A zero data bitrate is valid when bit-rate switching is disabled.
+                // Return false if the socket is already open or the interface is in use.
+                // A 0 data bitrate is valid when bit-rate switching is disabled.
         bool open(const BusConfig& bus, std::uint8_t interface_id);
 
         //close() should safely wrap up the interface, return all hardware whatever. keep it simple
         void close();
 
         // send() tries to copy the packet into the TX queue without waiting.
-        // Queued confirms acceptance into the queue only.
+            // Queued confirms acceptance into the queue only.
         SendResult send(const TxPacket& packet);
 
         //take one packet from RX queue, return false if queue empty.
